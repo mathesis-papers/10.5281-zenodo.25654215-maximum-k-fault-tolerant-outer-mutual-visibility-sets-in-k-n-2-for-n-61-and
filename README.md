@@ -5,13 +5,15 @@
 For the outer part of Cicerone's Problem 1 (arXiv:2612.20000v1, §6.3, p. 26), we determine the maximum size of a k-fault-tolerant outer mutual-visibility set in K(n,2) for n ≥ 61 and floor(3n/2) − 9 ≤ k ≤ 2n − 13 by counting omitted pairs meeting a triple. An extremal set omits k + 11, k + 12 or k + 13 pairs. We characterize all extremal sets by the degrees in the graph of omitted pairs and the adjacencies among its degree-four vertices. At the second fault level of the interval for odd n and the third for even n, this graph consists of one or two disjoint K₅ components, respectively, and a cubic graph. The bound excluding vertices of degree five is sharp. When every triple that spans at most two edges meets at most twelve edges, a noncomplete graph of order n ≥ 61 and maximum degree at least five has at most floor(3n/2) + 6 edges.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25654216](https://doi.org/10.5281/zenodo.25654216)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25654215](https://doi.org/10.5281/zenodo.25654215)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [cicerone-2026-kneser-post-subcubic-outer](https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-outer?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Maximum k-fault-tolerant outer mutual-visibility sets in K(n,2) for n >= 61 and floor(3n/2)-9 <= k <= 2n-13 in the outer part of Cicerone's Problem 1. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-outer?version=1
+Haobo Ma, Wenlin Zhang (2026). Maximum k-fault-tolerant outer mutual-visibility sets in K(n,2) for n >= 61 and floor(3n/2)-9 <= k <= 2n-13 in the outer part of Cicerone's Problem 1. Mathesis, version 1. https://doi.org/10.5281/zenodo.25654216
 
 ## Statement progress
 
