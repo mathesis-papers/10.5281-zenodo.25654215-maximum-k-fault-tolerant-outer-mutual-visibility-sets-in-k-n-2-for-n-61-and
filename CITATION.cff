@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Maximum k-fault-tolerant outer mutual-visibility sets in K(n,2) for n >= 61 and floor(3n/2)-9 <= k <= 2n-13 in the outer part of Cicerone's Problem 1"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-26"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-post-subcubic-outer?version=1"
+license: "CC-BY-4.0"

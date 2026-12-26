@@ -1,0 +1,435 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Maximum k-fault-tolerant outer mutual-visibility sets in K(n,2) for n >= 61 and floor(3n/2)-9 <= k <= 2n-13 in the outer part of Cicerone's Problem 1},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Extremal graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Maximum $k$-fault-tolerant outer mutual-visibility sets\\
+in $K(n,2)$ for $n\ge61$ and $\lfloor 3n/2\rfloor-9\le k\le 2n-13$\\
+in the outer part of Cicerone's Problem~1}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{26 December 2026}
+\newcommand{\fm}{\mathrm{f}\mu}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the outer part of Cicerone's Problem~1 (arXiv:2612.20000v1, \S6.3,
+p.~26), we determine the maximum size of a $k$-fault-tolerant outer
+mutual-visibility set in $K(n,2)$ for $n\ge61$ and
+$\fl{3n/2}-9\le k\le 2n-13$ by counting omitted pairs meeting a triple.
+An extremal set omits $k+11$, $k+12$ or $k+13$ pairs.
+We characterize all extremal sets by the degrees in the graph of omitted
+pairs and the adjacencies among its degree-four vertices.
+At the second fault level of the interval for odd $n$ and the third for
+even $n$, this graph consists of one or two disjoint $K_5$ components,
+respectively, and a cubic graph.
+The bound excluding vertices of degree five is sharp. When every triple
+that spans at most two edges meets at most twelve edges, a noncomplete graph
+of order $n\ge61$ and maximum degree at least five has at most $\fl{3n/2}+6$ edges.
+\end{abstract}
+
+\section{The outer maximum}
+
+Cicerone \cite[\S6.3, Problem~1, p.~26]{C} poses the following problem.
+\begin{quote}
+``For $k\ge 1$, determine $\fm^{(k)}(K(n,2))$ and
+$\fm^{(k)}_o(K(n,2))$ throughout the remaining range
+$7\le n\le 2k+5$ with $k<\binom{n-3}{2}$.''
+\end{quote}
+We determine the second quantity and all extremal families on the interval below.
+Cicerone's Theorem~6.8 \cite[p.~25]{C} treats $n\ge 2k+6$ using a graph
+of omitted pairs. We use the same representation. The difficulty here is
+to bound its edge count when triples spanning a triangle are exempt from
+the visibility condition.
+
+Write $[n]=\{1,\ldots,n\}$. The vertices of $K(n,2)$ are the pairs
+in $\binom{[n]}2$, with disjoint pairs adjacent. Following Cicerone
+\cite[Definition~2.2(ii), p.~5]{C}, call a vertex set $X$
+\emph{feasible} if any two distinct nonadjacent vertices, at least one
+in $X$, admit $k+1$ internally disjoint shortest paths whose internal
+vertices lie outside $X$. The maximum size of such a family is
+$\fm^{(k)}_o(K(n,2))$.
+
+\begin{theorem}\label{main}
+Let $n,k$ be integers with $n\ge61$ and
+$\fl{3n/2}-9\le k\le 2n-13$. Put $j=k+10-\fl{3n/2}$.
+The maximum size of a $k$-fault-tolerant outer mutual-visibility set
+in the Kneser graph $K(n,2)$ is $\binom n2-m$, where
+\[
+ m=\begin{cases}
+ k+11 & j=1\text{ or }(j=2\text{ and }n\text{ is odd}),\\
+ k+12 & (j=2\text{ and }n\text{ is even})\text{ or }j=3,\\
+ k+13 & j\ge4.
+ \end{cases}
+\]
+\end{theorem}
+
+Indeed $k\ge n$ and $k<2n<\binom{n-3}{2}$ for these parameters,
+so the interval lies within Problem~1.
+
+\newpage
+\section{How many edges can meet a triple?}
+
+Let $F$ be the simple graph on $[n]$ with edge set $\binom{[n]}2\setminus X$.
+Write $d(x)$ for its degrees and $M$ for its number of edges.
+For outer visibility call a triple $T$ \emph{active} if it contains a member of $X$,
+equivalently if $F[T]$ is not a triangle. As in the mutual case of Ma and Zhang
+\cite[\S2, p.~2]{MP}, the number of edges meeting $T$ is
+\[
+ t(T)=\sum_{x\in T}d(x)-|E(F[T])|,
+\]
+since the sum counts each internal edge twice.
+
+Two distinct intersecting pairs have union a triple $T$. By Cicerone
+\cite[(17), p.~19]{C}, their common neighbours are the pairs in
+$[n]\setminus T$. The distance is two, so each omitted pair there gives
+one possible middle vertex. Cicerone's Lemma~6.5 \cite[(22), p.~22]{C}
+tests triples containing at least two selected pairs for mutual visibility.
+For outer visibility one selected pair suffices, since we can take it
+and either other pair as endpoints. Thus Cicerone's criterion
+\cite[Lemma~4.1, p.~9]{C} gives
+\begin{equation}\label{cap}
+ X\text{ is feasible}\quad\Longleftrightarrow\quad
+ t(T)\le M-k-1\quad\text{for every active triple }T.
+\end{equation}
+
+\begin{lemma}\label{edges}
+Let $F$ be a noncomplete simple graph on $n\ge61$ vertices and
+$r\in\{0,1,2\}$. If every triple spanning at most two edges meets at most
+$9+r$ edges, then
+\[
+ |E(F)|\le b_r:=\left\lfloor\frac{3n+5r}{2}\right\rfloor .
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume the degree sum is at least $3n$. Put $c=9+r$.
+Every vertex lies in an active triple, since we can include both
+ends of a missing edge, adding a third vertex if needed. Thus the
+maximum degree $D$ is at most $c$.
+
+We first show $D\le3+r$. Suppose $D\ge4+r$ and choose $v$ of degree
+$D$. Let $B$ consist of the vertices outside $v$ and its neighbourhood.
+Then $|B|=n-1-D\ge49$. For distinct $x,y\in B$, the triple
+$\{v,x,y\}$ is active, whence
+\[
+ d(x)+d(y)\le c-D+\mathbf{1}_{xy\in E(F)}
+ \le5+\mathbf{1}_{xy\in E(F)}.
+\]
+Consequently the degree sum over $B$ is at most $2|B|+4$.
+Indeed, if some $x\in B$ has degree at least four, its degree is at
+most six and all others in $B$ have degree at most two. Otherwise the
+degree-three vertices in $B$ form a clique of size at most four.
+
+For a neighbour $u$ of $v$, take any $x\in B$. The active triple
+$\{v,u,x\}$ meets at least the $D+d(u)-1$ edges incident with $v$ or
+$u$, giving $d(u)\le12-D$. Hence the degree sum is at most
+\[
+ D+D(12-D)+2(n-1-D)+4
+ =2n+2+D(11-D)\le2n+32<3n,
+\]
+a contradiction.
+
+We adapt the pair bound of Ma and Zhang \cite[\S3, pp.~2--3]{MP}.
+Since $D\le5$, the closed neighbourhoods of distinct $a,b$ cover at most
+twelve vertices. Some vertex outside them has degree at least three,
+since $12\cdot5+2(n-12)=2n+36<3n$. Taking it as the third vertex gives
+\[
+ d(a)+d(b)\le6+r+\mathbf{1}_{ab\in E(F)}.
+\]
+For $r=0$ we already have $D\le3$. For $r=1$ the degree-four vertices
+form a clique of size at most five, giving degree sum at most $3n+5$.
+
+For $r=2$, if a vertex has degree five, the pair bound forces every
+other vertex of degree at least four to be a neighbour of degree four.
+The excess over $3n$ is at most $2+5$. Otherwise, among the degree-four
+vertices no three are independent, since they would meet twelve edges.
+A maximal independent set among them thus has size at most two and its
+closed neighbourhoods cover all of them. Each closed neighbourhood contains
+five vertices, so the degree sum is at most $3n+10$. Dividing by two
+and rounding down proves the bound.
+\end{proof}
+
+\newpage
+\section{Attainment and the two transitions}
+
+For the mutual problem at $n=k+4$ and $n=k+6$, Ma and Zhang
+\cite[\S2]{M4}, \cite[\S2]{M6} also bound degrees by counting omissions
+at a triple. There the triple must contain at least two selected pairs.
+For the mutual part of Problem~1 with $n\ge100$ and $3n/2<k+10\le2n-4$,
+Ma and Zhang \cite[\S\S2--5, pp.~2--4]{MP} bound degrees after deleting
+a universal vertex by extending each pair with a positive-degree vertex
+outside both closed neighbourhoods. In the equality cases $i=1,2$ of
+their Corollary~2, this argument forces one or two triangle components,
+respectively.
+Here the additional triples with just one selected pair let us
+control the neighbours of a maximum-degree vertex in Lemma~\ref{edges}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Put $s=\fl{3n/2}$ and $M_r=k+10+r$ for $0\le r\le3$. At $M_r$
+omissions the bound in \eqref{cap} is $9+r$. For $r\le2$, if
+$M_r>b_r$, Lemma~\ref{edges} rules out exactly $M_r$ omissions,
+since $M_r\le2n<\binom n2$. It also rules out fewer omissions.
+Indeed, removing selected pairs until exactly $M_r$ are omitted
+preserves feasibility, since fewer endpoint pairs require paths
+and all previous internal vertices remain available
+\cite[Definition~2.2(ii), p.~5]{C}. Compare the mutual heredity statement
+\cite[(5), p.~4]{C}, attributed there to Cicerone, Di Stefano,
+Klav\v zar and Zhang. It follows directly from
+\cite[Definition~3.1, p.~5]{CDKZ}.
+
+For $r=0,1,2$ we construct a graph with $b_r$ edges in which
+\emph{every} triple meets at most $9+r$ edges. Take $r$ disjoint
+copies of $K_5$. On the remaining $q=n-5r\ge51$ vertices take
+the cyclic family used by Cornet and Torres for tuple domination
+\cite[Definition~22 and Example~23, pp.~18--19]{CT}, \cite[pp.~376--378]{J}.
+The case of one clique is their construction with
+$\alpha=3$ and $h=5$ \cite[Lemma~26, (12), p.~21]{CT},
+\cite[Lemma~30, (12), p.~380]{J}. Label the remaining vertices
+$0,\ldots,q-1$, take a cycle in this order and add the matching
+\[
+ \{a,a+\fl{q/2}\},\qquad 0\le a<\fl{q/2}.
+\]
+The two blocks of endpoints are disjoint and the cyclic distance
+exceeds one, so these are new edges. This component has maximum degree
+three and $\fl{3q/2}$ edges. The whole graph has
+$10r+\fl{3q/2}=b_r$ edges. A triple taking $h\ge1$ vertices from a
+given clique meets $4h-\binom h2\le3h+1$ of its edges. Each clique
+therefore adds at most one to the baseline bound of nine.
+
+For $r=3$ take the cyclic family with $\alpha=4$ used by Cornet and Torres
+for tuple domination
+\cite[Definition~22, p.~18]{CT}, \cite[p.~376]{J}, joining vertices at cyclic distances
+one and two on an $n$-cycle. The graph is four-regular with $2n\ge M_3$
+edges, and each triple meets at most twelve. In each construction
+with at least $M_r$ edges, keep any $M_r$ of them, as in
+\cite[\S4, p.~3]{MP}. Even a triple
+that becomes active after deletion satisfies the bound, since the
+original bound held for every triple. Equation~\eqref{cap} gives
+a feasible family.
+
+Finally $M_0=s+j>b_0$. For the next two tests,
+\[
+ M_1\le b_1\iff j+1\le 2+(n\bmod 2),\qquad
+ M_2\le b_2\iff j+2\le5 .
+\]
+Thus the first successful test gives exactly the stated $m$, with
+$M_3$ available whenever both tests fail.
+\end{proof}
+
+For comparison, Cicerone \cite[Theorem~6.2 and (20), p.~20]{C}
+shows that when every triple needs $k+1$ witnesses, as in the total
+variant, the complements of the omitted pairs form a $(k+1)$-fold
+covering by distinct $(n-2)$-sets. See also \cite[p.~26]{C}.
+Sch\"onheim's bound \cite[Theorem~I, (6), p.~1407]{S} applies to such
+coverings. The covering interpretation at zero faults goes back to Boruzanl{\i} Ekinci and
+Bujt\'as \cite[Lemma~3.1 and Theorem~3.2, pp.~6--7]{B}.
+For the outer problem a triangle of omitted pairs needs no witnesses.
+Lemma~\ref{edges} allows precisely this exception.
+
+\newpage
+\section{All extremal families}
+
+\begin{theorem}\label{all}
+Let $n,k$ be integers with $n\ge61$ and $\fl{3n/2}-9\le k\le 2n-13$.
+Put $j=k+10-\fl{3n/2}$. Let $X$ be a family of pairs from
+$[n]=\{1,\ldots,n\}$, let $F$ be the graph on $[n]$ with edges
+the pairs outside $X$, and let $H$ be its set of degree-four vertices.
+Then $X$ is a maximum $k$-fault-tolerant outer mutual-visibility set
+in $K(n,2)$ if and only if $F$ has maximum degree at most four
+and satisfies the corresponding row of the table.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Fault level & $|E(F)|$ & Condition on $H$\\
+\midrule
+$j=1$, or $j=2$ and $n$ odd & $k+11$ & $H$ induces a clique\\
+$j=2$ and $n$ even, or $j=3$ & $k+12$ & No three in $H$ are independent\\
+$j\ge4$ & $k+13$ & None\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Write $M=|E(F)|$, $D=\Delta(F)$ and $c=M-k-1$. Theorem~\ref{main} gives the required edge counts. Suppose first that $X$ is optimal.
+In the first row $c=10$ and $2M\ge3n+3$. The proof of
+Lemma~\ref{edges} gives $D\le4$ and the clique condition.
+In the second row $c=11$ and $2M\ge3n+8$.
+The same proof gives $D\le5$ and excludes $D=5$, which would
+give $2M\le3n+7$. An independent triple in $H$ would meet twelve
+edges, again impossible.
+
+In the last row $c=12$ and $2M=2\fl{3n/2}+2j+6\ge3n+13$.
+As in Lemma~\ref{edges}, $D\le12$. If $D\ge7$, take a vertex of
+degree $D$. Its $n-1-D$ non-neighbours other than itself have
+degree sum at most $2(n-1-D)+4$ by the same pair argument, since
+$12-D\le5$. Each neighbour has degree at most $13-D$. Thus
+\[
+ 2M\le D+D(13-D)+2(n-1-D)+4
+ =2n+2+D(12-D)\le2n+38,
+\]
+a contradiction. With $D\le6$, two closed neighbourhoods contain
+at most fourteen vertices. Some vertex outside them has degree
+at least three, since $14\cdot6+2(n-14)=2n+56<3n$.
+Using it with any distinct $a,b$ gives
+\[
+ d(a)+d(b)\le9+\mathbf{1}_{ab\in E(F)}.
+\]
+If $D=6$, only the six neighbours of a degree-six vertex can also
+exceed degree three, and each has degree at most four. This gives
+$2M\le3n+9$.
+
+Suppose $D=5$. The degree-five vertices form a clique $P$ by the
+pair bound. Write $h=|P|$, so $1\le h\le6$ and $2M-3n\le2h+|H|$.
+If $h=1$, the vertices of $H$ not adjacent to the unique member of
+$P$ form a clique. Otherwise two of them and that member would be
+independent and meet thirteen edges. This clique has size at most
+five, so $|H|\le5+5=10$.
+
+If $h\ge2$, each vertex of $H$ is adjacent to at least $h-1$
+members of $P$. Two non-neighbours in $P$ together with that vertex would
+span one edge and meet $5+5+4-1=13$ edges. Each member of $P$ has $h-1$ neighbours in $P$ and hence at most $6-h$ in $H$. Counting edges leaving $P$, as in
+\cite[\S2, p.~3]{M6}, gives
+\[
+ (h-1)|H|\le h(6-h),\qquad
+ 2h+|H|\le 2h+\frac{h(6-h)}{h-1}\le12,
+\]
+where the last inequality is $(h-2)(h-6)\le0$. In both cases
+$2M\le3n+12$, contradicting the last row's lower bound.
+
+Conversely, take any $F$ satisfying the stated conditions. A triple
+containing $i$ vertices of $H$ has degree sum at most $9+i$.
+In the first row it spans at least $\binom i2$ edges, so it meets
+at most ten. In the second row the only sum above eleven requires
+$i=3$, and then at least one edge is internal. In the last row the
+sum itself is at most twelve. Thus \eqref{cap} holds in every case,
+and Theorem~\ref{main} gives optimality.
+\end{proof}
+
+\begin{remark}\label{sharp}
+Let $F$ be a noncomplete simple graph on $n\ge61$ vertices
+with maximum degree at least five. If every triple spanning at most two
+edges meets at most twelve edges, then $|E(F)|\le\fl{3n/2}+6$.
+Equality is possible for every such $n$.
+
+Indeed, write $M$ for the edge count and $D$ for the maximum degree.
+We may assume $2M\ge3n$. The last-row argument in Theorem~\ref{all}
+then gives $2M\le2n+38$ for $D\ge7$, $2M\le3n+9$ for $D=6$ and
+$2M\le3n+12$ for $D=5$. Thus $M\le\fl{3n/2}+6$.
+
+For equality take the Cornet--Torres family
+\cite[(12), p.~21]{CT}, \cite[(12), p.~380]{J} with $\alpha=3$ and
+$h=6$, namely a $K_6$ and the cycle with matching from Section~3
+on the remaining $n-6$ vertices. This gives $15+\fl{3(n-6)/2}$
+edges. A triple using $a$ vertices of the clique meets at most
+$5a-\binom a2+3(3-a)\le12$ edges. At $j=4$ in Theorem~\ref{all}
+the required edge count is $\fl{3n/2}+7$, just one above this bound.
+\end{remark}
+
+\section{When the cliques are forced}
+
+At one fault level for each parity of $n$, the degree sum reaches the bound
+before rounding. Compare the triangle components in the mutual case
+\cite[Corollary~2, pp.~3--4]{MP}.
+
+\begin{corollary}\label{rigid}
+Let $n\ge61$ be an integer. Take $r=1$ for odd $n$ and $r=2$ for even
+$n$, and put $k=\fl{3n/2}+r-9$. A family $X$ of two-element subsets of
+$[n]=\{1,\ldots,n\}$ is a maximum $k$-fault-tolerant outer
+mutual-visibility set in the Kneser graph $K(n,2)$ if and only if
+the graph on $[n]$ whose edges are the pairs outside $X$ is the
+disjoint union of $r$ complete graphs on five vertices and a simple
+three-regular graph on the remaining $n-5r$ vertices.
+\end{corollary}
+
+\begin{proof}
+Here $j=r+1$ in Theorem~\ref{main}. An optimal family omits
+$M=k+10+r=(3n+5r)/2$ pairs, so \eqref{cap} applies with bound $9+r$.
+Let $H$ be the set of vertices of degree four in the omission graph.
+By Theorem~\ref{all} all degrees are at most four.
+For $r=1$, $H$ is a clique of size at most five. The degree sum $3n+5$
+forces equality throughout. The clique uses up all four neighbours
+of each member, and every other vertex has degree three.
+
+For $r=2$, no three vertices in $H$ are independent. Thus $|H|\le10$
+as in Lemma~\ref{edges}, and the sum $3n+10$ forces ten
+vertices of degree four and all others of degree three. Take two
+nonadjacent vertices $a,b$ in $H$, possible since each has only four
+neighbours. Their closed neighbourhoods cover $H$ because no three
+members are independent. Both neighbourhoods have size five, so
+they are disjoint and partition $H$. Any two neighbours of $a$ must
+be adjacent, since otherwise they and $b$ would be independent.
+The same holds with $a,b$ exchanged. Thus both neighbourhoods induce
+complete components.
+
+Conversely, the indicated graph has $M$ edges by the degree sum.
+An independent set of degree-four vertices uses at most one vertex
+from each $K_5$. Theorem~\ref{all} now gives optimality.
+\end{proof}
+
+\paragraph{Lean and written proofs.}
+The declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/3679e2c8305650f2aea5ba53a2795e7acc715361/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilityVariableDegree.lean\#L967}{\texttt{outerShortest\_postSubcubic\_exact}}
+proves attainment and maximality for the full range and parity split
+of Theorem~\ref{main}. The predicate
+\href{https://github.com/the-omega-institute/trureturing/blob/3679e2c8305650f2aea5ba53a2795e7acc715361/D5/S3/Combinatorics/Graph/Kneser/FaultVisibility.lean\#L241}{\texttt{OuterShortest}}
+requires shortest paths with disjoint interiors outside the selected
+family. Lemma~\ref{edges} specializes the three edge bounds in
+\href{https://github.com/the-omega-institute/trureturing/blob/3679e2c8305650f2aea5ba53a2795e7acc715361/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilityVariableDegree.lean\#L353}{the same development}
+to degree parameter three. Theorem~\ref{all}, Remark~\ref{sharp} and Corollary~\ref{rigid} have written proofs.
+
+\newpage
+\begin{thebibliography}{9}
+\raggedright\small
+\bibitem{C} Serafino Cicerone, \emph{Co-degree conditions for fault-tolerant
+mutual-visibility problems in graphs of diameter two},
+\href{https://arxiv.org/abs/2612.20000v1}{arXiv:2612.20000v1} (2026).
+\bibitem{B} G. Boruzanl{\i} Ekinci and C. Bujt\'as,
+\emph{Mutual-visibility problems in Kneser and Johnson graphs},
+Ars Math. Contemp. \textbf{25} (2025), \#P3.07.
+\href{https://doi.org/10.26493/1855-3974.3344.4c8}{doi:10.26493/1855-3974.3344.4c8}.
+\bibitem{CT} Maria Gracia Cornet and Pablo Torres, \emph{$k$-tuple domination on
+Kneser graphs}, \href{https://arxiv.org/abs/2308.15603v2}{arXiv:2308.15603v2} (2024).
+\bibitem{J} M. G. Cornet and P. Torres, \emph{$k$-tuple domination in
+Kneser graphs}, Discuss. Math. Graph Theory \textbf{46} (2026), 357--389.
+\href{https://doi.org/10.7151/dmgt.2608}{doi:10.7151/dmgt.2608}.
+\bibitem{M4} H. Ma and W. Zhang, \emph{Extremal sets in Cicerone's
+fault-tolerant mutual-visibility problem for $K(k+4,2)$} (2026).
+\href{https://doi.org/10.5281/zenodo.25619586}{doi:10.5281/zenodo.25619586}.
+\bibitem{M6} H. Ma and W. Zhang, \emph{Sharp stability for Cicerone's
+mutual-visibility problem on $K(k+6,2)$} (2026).
+\href{https://doi.org/10.5281/zenodo.25613099}{doi:10.5281/zenodo.25613099}.
+\bibitem{MP} H. Ma and W. Zhang, \emph{Fault-tolerant mutual visibility in
+$K(n,2)$ for $n\ge100$ and $3n/2<k+10\le2n-4$ (Cicerone's Problem~1)},
+Zenodo, version~3 (2026).
+\href{https://doi.org/10.5281/zenodo.25628968}{doi:10.5281/zenodo.25628968}.
+\bibitem{CDKZ} S. Cicerone, G. Di Stefano, S. Klav\v zar and G. Zhang,
+\emph{Fault-tolerant mutual-visibility: complexity and solutions for grid-like networks},
+\href{https://arxiv.org/abs/2512.01978v1}{arXiv:2512.01978v1} (2025). Published in \emph{Networks},
+\href{https://doi.org/10.1002/net.70074}{doi:10.1002/net.70074}.
+\bibitem{S} J. Sch\"onheim, \emph{On coverings}, Pacific J. Math. \textbf{14}
+(1964), 1405--1411. \href{https://doi.org/10.2140/pjm.1964.14.1405}{doi:10.2140/pjm.1964.14.1405}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
